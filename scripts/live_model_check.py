@@ -231,7 +231,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--case", action="append", default=[], metavar="NAME", help="run only this case; repeat for more"
     )
     args = parser.parse_args(sys.argv[1:] if argv is None else list(argv))
-    selected = CASES
+    selected: Sequence[Case] = CASES
     if args.case:
         valid = {case.name.casefold() for case in CASES}
         unknown = [name for name in args.case if name.casefold() not in valid]
